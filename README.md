@@ -142,7 +142,9 @@ headroom mcp install         # (대안) 온디맨드 MCP 도구: headroom_compre
 headroom perf --hours 168    # 최근 7일 절감 측정
 ```
 
-> Headroom은 프록시로 **트래픽이 흐를 때만** `~/.headroom/logs` 에 절감을 기록합니다. 라우팅 전에는 푸터에 정직하게 `used=no`로 표시됩니다.
+> Headroom은 프록시로 **트래픽이 흐를 때만** `~/.headroom/logs` 에 절감을 기록합니다. 라우팅 전에는 푸터에 정직하게 `used=no`로 표시됩니다. 또한 Headroom은 **최신이 아닌 과거(stale) 도구 출력**을 압축합니다(가장 최근 출력은 보존).
+>
+> **Windows + WSL 사용 시:** `headroom` 이 WSL을 통해 실행되면, `~/.wslconfig` 에 `[wsl2]\nnetworkingMode=mirrored` 를 넣고 `wsl --shutdown` 후 재시작해야 Windows 에이전트가 `127.0.0.1:8787` 로 닿습니다(WSL VM이 떠 있는 동안). 영구 서비스는 `headroom install apply --preset persistent-service` + `loginctl enable-linger <user>`.
 
 ---
 
