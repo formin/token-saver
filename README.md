@@ -1,10 +1,22 @@
 # 🪙 token-saver
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue)
+![Agents](https://img.shields.io/badge/agents-Claude%20%C2%B7%20Codex%20%C2%B7%20Antigravity%20%C2%B7%20hermes-8A2BE2)
+![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-orange)
+![Token savings](https://img.shields.io/badge/RTK%20%2B%20Headroom-60--95%25%20fewer%20tokens-brightgreen)
+
 **여섯 개의 토큰 절약 도구(RTK · Headroom · omo · UltraWork · lazycodex · Superpowers)를 하나의 스킬로 묶어, 어떤 작업이든 토큰/컨텍스트 사용량을 최소화하고, 응답 끝마다 RTK·Headroom이 절약한 토큰을 각각 보고하는 크로스 에이전트(Agent Skill) 스킬.**
 
 Claude Code · OpenAI Codex CLI · Google Antigravity · hermes-agent 어디서나 동일하게 동작합니다. (Agent Skills 오픈 표준 = `SKILL.md` 폴더)
 
 > 영어 요약은 맨 아래 [English](#english) 참고.
+
+## 🎬 데모
+
+![token-saver demo](assets/demo.svg)
+
+> 실측 예: RTK 누적 **112,145 tok 절감(21.6%)** · Headroom 한 요청에서 **92,232 tok 압축(75.4%)**. 수치는 `rtk gain` / `headroom perf` 실측이며, 데이터가 없으면 `used=no`로 정직하게 표시합니다.
 
 ---
 

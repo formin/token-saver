@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="372" viewBox="0 0 760 372" font-family="Consolas, 'Courier New', monospace">
+  <rect width="760" height="372" rx="10" fill="#0d1117"/>
+  <rect width="760" height="34" fill="#161b22"/>
+  <rect y="22" width="760" height="14" fill="#161b22"/>
+  <circle cx="22" cy="17" r="6" fill="#ff5f56"/>
+  <circle cx="44" cy="17" r="6" fill="#ffbd2e"/>
+  <circle cx="66" cy="17" r="6" fill="#27c93f"/>
+  <text x="380" y="22" fill="#8b949e" font-size="12" text-anchor="middle">token-saver</text>
+  <g font-size="15">
+    <text x="22" y="70"><tspan fill="#7ee787">~ $</tspan><tspan fill="#c9d1d9"> /token-saver  "주간 작업 정리"</tspan></text>
+    <text x="22" y="104" fill="#58a6ff">Token Saver — 토큰 절약 오케스트레이터</text>
+    <text x="22" y="124" fill="#6e7681">────────────────────────────────────────────────</text>
+    <text x="22" y="148" fill="#8b949e">• RTK = 셸 출력 압축   • Headroom = 컨텍스트 압축</text>
+    <text x="22" y="170" fill="#8b949e">• omo / ulw = 멀티에이전트 분배   • Superpowers = 계획</text>
+    <text x="22" y="206" fill="#d29922">── 절약된 토큰 (실측) ──────────────────────────────</text>
+    <text x="22" y="234" xml:space="preserve"><tspan fill="#c9d1d9">RTK       saved </tspan><tspan fill="#7ee787">≈ 112,145 tok  (21.6%)</tspan><tspan fill="#6e7681">   via rtk gain</tspan></text>
+    <text x="22" y="260" xml:space="preserve"><tspan fill="#c9d1d9">Headroom  saved </tspan><tspan fill="#7ee787">≈  92,232 tok  (75.4%)</tspan><tspan fill="#6e7681">   via headroom perf</tspan></text>
+    <text x="22" y="286" fill="#6e7681">────────────────────────────────────────────────</text>
+    <text x="22" y="318" fill="#8b949e" font-size="13">📅 주간 리포트는 매주 월요일 첫 실행에 자동 출력 (RTK · Headroom 각각)</text>
+    <text x="22" y="344" fill="#6e7681" font-size="13">Claude · Codex · Antigravity · hermes — 동일하게 동작</text>
+  </g>
+</svg>
