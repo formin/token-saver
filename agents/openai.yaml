@@ -1,0 +1,4 @@
+interface:
+  display_name: "Token Saver"
+  short_description: "RTK·Headroom·omo·ulw·lazycodex·Superpowers로 토큰 최소화 + 응답 끝에 RTK/Headroom 절약 토큰 각각 보고"
+  default_prompt: "Use $token-saver: 셸 출력은 rtk, 큰 컨텍스트는 headroom, 무거운 작업은 ulw/omo/lazycode 서브에이전트, 큰 작업 계획은 superpowers로 토큰을 최소화하고, 모든 응답 맨 끝에 RTK와 Headroom 각각의 절약 토큰을 `rtk gain` / `headroom perf`(또는 headroom_stats) 실측으로 보고하라(미사용 시 used=no, 추정 금지). 비밀값은 노출하지 않는다."
