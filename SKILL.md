@@ -1,104 +1,95 @@
 ---
 name: token-saver
-description: Use when 토큰/컨텍스트 사용량을 줄여야 할 때. RTK·Headroom·omo·ulw(UltraWork)·lazycodex·Superpowers 여섯 계층을 묶어 모든 작업의 토큰 사용을 최소화하고, 응답 맨 끝에 RTK와 Headroom 각각의 절약 토큰을 실측으로 보고하며, 매주 월요일 첫 실행에 한 주간 절감 합계를 정리하는 토큰 절약 오케스트레이터. 사용자가 "/token-saver", "토큰 절약", "토큰 아껴", "token saver", "컨텍스트 최적화", "토큰 절감 모드", "절약된 토큰 보고", "rtk/headroom 로 줄여줘", "세션 한도 방지" 등을 언급하거나, 큰 출력·로그·리서치·멀티에이전트 작업에서 토큰을 아끼며 진행해 달라고 요청하면 트리거한다. 명시적으로 스킬명을 쓰지 않아도 토큰/컨텍스트 절감 맥락이면 사용한다.
-version: 1.1.0
+description: Use when 토큰/컨텍스트 비용을 줄이며 작업할 때. 토큰 절감은 RTK(셸 출력 압축)·Headroom(컨텍스트 압축) 두 가지만 담당하고, 응답 끝에 RTK·Headroom 절약 토큰을 각각 실측 보고하며 매주 월요일 주간 합계를 정리한다. omo·ulw(UltraWork)·lazycodex·Superpowers는 토큰 절감 도구가 아니라 멀티에이전트 오케스트레이션·코드 탐색·개발 방법론으로 함께 사용한다. 사용자가 "/token-saver", "토큰 절약", "토큰 아껴", "token saver", "컨텍스트 최적화", "절약된 토큰 보고", "세션 한도 방지" 등을 언급하거나 큰 출력·로그·리서치·멀티에이전트 작업을 토큰 아끼며 진행해 달라고 하면 트리거한다.
+version: 2.0.0
 author: Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
-    tags: [tokens, context-optimization, rtk, headroom, ultrawork, superpowers, cost]
+    tags: [tokens, context-optimization, rtk, headroom, orchestration, methodology]
     related_skills: [writing-plans, systematic-debugging, subagent-driven-development]
 ---
 
-# Token Saver — 토큰 절약 오케스트레이터
+# Token Saver
 
 ## Overview
 
-여섯 개의 검증된 도구를 하나의 운영 규칙으로 묶어 **어떤 작업이든 토큰/컨텍스트 사용량을 최소화**하고, **모든 응답의 맨 끝에 RTK와 Headroom 각각이 절약한 토큰을 실측 수치로 보고**하는 메타 스킬이다. 두 계층(RTK·Headroom)은 로컬·가역(reversible)·프라이빗 처리라 원본을 외부로 보내지 않으며 필요 시 복원한다.
+이 스킬은 **두 가지를 분리해서** 다룬다. 둘을 혼동하지 않는 것이 이 스킬의 핵심이다.
 
-- **출력 경계**는 RTK가, **컨텍스트/에이전트 간 전달 경계**는 Headroom이, **작업 분배(멀티에이전트)**는 omo/ulw/lazycode가, **작업 방법론**은 Superpowers가 담당한다.
-- 절감 수치는 **실측만** 보고한다(`rtk gain`, `headroom perf`/`headroom_stats`). 미사용/미설치면 `used=no`로 적고 **추정하지 않는다**.
-- **주간 리포트는 세션 기반**으로 제공한다(OS 스케줄러 불필요). 각 실행 시작 시 `scripts/weekly_report.py` 가 ISO 주차의 첫 월요일 실행에 **한 번만** RTK·Headroom 주간 절감 합계를 출력한다(아래 "주간 리포트" 참고).
+1. **토큰 절감 (측정·보고 대상) — RTK · Headroom 둘뿐.** 셸 명령 출력은 **RTK**가, 컨텍스트/도구 출력·로그·파일은 **Headroom**이 압축한다. 절감량은 `rtk gain` · `headroom perf`(또는 `headroom_stats`) **실측만** 보고하고, 데이터가 없으면 `used=no`로 적는다(추정 금지). 응답 끝 푸터와 주간 리포트는 **이 둘만** 수치로 보고한다.
+2. **작업 보조 (토큰 절감과 무관) — omo · ulw · lazycodex · Superpowers.** 이들은 토큰을 줄이는 도구가 **아니다**. 복잡한 작업을 **잘 수행**하기 위한 멀티에이전트 오케스트레이션·코드 탐색·개발 방법론 계층이다. 절감 푸터에 **수치로 보고하지 않으며**, "사용 여부"만 한 줄로 표기한다.
+
+> 한 줄 요약: **token-saver = (RTK·Headroom 으로 토큰을 줄여 보고) + (omo·ulw·lazycodex·Superpowers 로 작업을 잘 수행)**. 토큰을 절감하는 것은 앞의 둘뿐이다.
 
 ## When to Use
 
-- 큰 도구 출력·로그·빌드·테스트·grep/find·git·리서치 결과를 다루어 토큰이 많이 드는 작업
-- 멀티에이전트/장기 작업으로 세션 컨텍스트 한도가 우려될 때
+- 큰 도구 출력·로그·빌드·테스트·grep/find·git·리서치 결과를 다뤄 토큰이 많이 드는 작업(→ RTK·Headroom)
+- 멀티에이전트/장기·다단계 작업이라 오케스트레이션과 방법론이 필요한 작업(→ omo·ulw·lazycodex·Superpowers)
 - 사용자가 "토큰 아껴서", "컨텍스트 최적화", "절약된 토큰 보고", "/token-saver" 등을 언급할 때
-- 다른 스킬/워크플로우의 **하위 계층**으로 얹어 토큰을 아끼고 절감 리포트를 붙이고 싶을 때
+- 다른 스킬/워크플로우의 하위 계층으로 얹어 토큰 절감 리포트를 붙이고 싶을 때
 
-**Don't use for:** 출력이 거의 없는 단순 한두 줄 질의응답, 사용자가 명시적으로 "원본 그대로(필터 없이)"를 요구한 경우, 비밀값 자체를 다루는 작업(압축 대상에서 제외).
+**Don't use for:** 출력이 거의 없는 단순 한두 줄 질의응답, 사용자가 "원본 그대로(필터 없이)"를 요구한 경우, 비밀값 자체를 다루는 작업.
 
-## The Six Layers — 역할 · 공식 출처 · 설치/활성
+---
 
-| # | 계층 | 역할(토큰 절감 방식) | 공식 다운로드 URL | 설치/활성 |
-|---|------|----------------------|-------------------|-----------|
-| 1 | **RTK** (Rust Token Killer) | 셸 명령 출력 필터·압축 60~90% | https://github.com/rtk-ai/rtk | `rtk init -g --codex` / `--agent hermes` / (Antigravity는 프로젝트별 `rtk init --agent antigravity`) |
-| 2 | **Headroom** | 도구 출력·로그·파일·RAG·히스토리 압축 60~95% | https://github.com/chopratejas/headroom (PyPI `headroom-ai`) | `pip install headroom-ai`; 활성 `headroom proxy` 또는 `headroom mcp install` |
-| 3 | **omo** (oh-my-openagent) | 멀티에이전트 하네스 — 무거운 작업을 병렬 서브에이전트로 분리해 메인 컨텍스트 축소 | https://github.com/code-yeongyu/oh-my-openagent | `bunx oh-my-openagent install` (OpenCode+bun 필요) |
-| 4 | **ulw** (UltraWork) | `/ulw` 한 명령으로 작업을 전문 에이전트 계층에 자동 라우팅 | `ultrawork-sanguo` (npm) | `npm i -g ultrawork-sanguo` → `ultrawork-init` |
-| 5 | **lazycode** (lazycodex) | omo의 Codex Light 에디션 — LSP/AST 기반 지연 탐색으로 파일 통독 회피 | https://github.com/code-yeongyu/lazycodex | `npx lazycodex-ai install` (Codex; Windows는 WSL 권장) |
-| 6 | **Superpowers** | 방법론(brainstorm/write-plan/execute-plan, skills-search, 서브에이전트 주도 개발)으로 낭비 탐색 토큰 절감 | https://github.com/obra/superpowers ([marketplace](https://github.com/obra/superpowers-marketplace)) | `claude plugin install superpowers@superpowers-marketplace` |
+## ① 토큰 절감 코어 — RTK · Headroom (유일한 절감 수단)
 
-### 1. RTK — 셸 출력 압축 (측정 가능)
-- 사전확인/폴백: `rtk --version` · `rtk gain`. 미설치면 멈추지 말고 RTK 없이 진행하되 큰 출력은 발췌·요약하고 푸터에 `used=no`.
-- 자주 쓰는 명령: `rtk read <f>`(`-l aggressive`=시그니처만) · `rtk grep` · `rtk find` · `rtk git status|diff|log` · `rtk test <cmd>` · `rtk err <cmd>` · `rtk log <f>` · `rtk docker logs <c>`.
-- **측정:** `rtk gain --format json`(누적 `tokens_saved`/`savings_percent`), 프로젝트 한정 `rtk gain -p`, 주간 `rtk gain --weekly`.
+| 도구 | 절감 방식 | 공식 출처 | 활성 | 측정 |
+|------|-----------|-----------|------|------|
+| **RTK** (Rust Token Killer) | **셸 명령 출력**을 실행 시점에 필터·압축 (60~90%↓) | https://github.com/rtk-ai/rtk | `rtk init -g --codex` / `--agent hermes` / (Antigravity 프로젝트별 `rtk init --agent antigravity`) | `rtk gain --format json` |
+| **Headroom** | **컨텍스트/도구 출력·로그·파일·RAG**를 LLM 투입 전 압축 (60~95%↓) | https://github.com/chopratejas/headroom (PyPI `headroom-ai`) | `headroom proxy` 또는 `headroom mcp install` | `headroom perf` / `headroom_stats` |
 
-### 2. Headroom — 컨텍스트 압축 (측정 가능)
-- 사전확인/폴백: `headroom --version`. 미설치면 발췌·요약으로 대체하고 푸터에 `used=no`.
-- 활성(택1): 세션 프록시 `headroom proxy`(이후 `ANTHROPIC_BASE_URL=http://127.0.0.1:8787` 또는 `OPENAI_BASE_URL=http://127.0.0.1:8787/v1` 라우팅) · 온디맨드 MCP `headroom mcp install`(도구 `headroom_compress`/`headroom_retrieve`/`headroom_stats`) · 래핑 `headroom wrap codex`.
-- 압축 대상: 빌드/린트/테스트 출력, 로그, 웹 리서치, 대용량 파일/검색 결과. **비압축:** API 키·토큰·서비스계정 JSON·GPS 원문.
-- **측정:** `headroom perf`(`~/.headroom/logs` 기반; 프록시 미사용 시 데이터 없음) 또는 MCP `headroom_stats`(`compressions`/`retrievals`/`tokens_saved`/`savings_percent`).
+- **RTK 사용:** 파일/검색/git/테스트/로그를 `rtk read|grep|find|git|test|err|log ...` 로 호출(hook이 있으면 Bash 호출 자동 재작성). 미설치면 발췌·요약으로 폴백 후 푸터에 `used=no`.
+- **Headroom 사용:** 큰 컨텍스트를 LLM에 넣기 전 프록시/MCP로 압축, 필요 시 원본 복원. **최신 도구 출력은 보존하고 과거(stale) 출력을 압축**한다. 비밀값(API 키·토큰·서비스계정 JSON·GPS 원문)은 압축 대상에서 제외.
+- **이 둘만** 절감량을 측정·보고한다.
 
-### 3~5. omo · ulw · lazycode — 멀티에이전트로 메인 컨텍스트 축소
-- 독립성이 높은 묶음(리서치·구현·테스트·QA 등)은 `/ulw <task>` 또는 omo/lazycodex 서브에이전트로 분리해, 무거운 탐색·출력이 메인 세션을 오염시키지 않게 한다.
-- 서브에이전트 결과는 그대로 신뢰하지 말고 핵심 산출물(경로·명령 출력·해시)만 회수한다. 하위 작업의 대용량 출력도 RTK/Headroom으로 압축해 전달한다.
-- 폴백: 설치/실행 불가하면 환경 기본 서브에이전트/순차 실행으로 폴백하고 푸터에 한 줄로 사유를 남긴다. (Windows 네이티브 Codex에서 lazycodex 설치가 막히면 WSL에서 실행.)
+## ② 작업 보조 도구 — omo · ulw · lazycodex · Superpowers (토큰 절감 아님)
 
-### 6. Superpowers — 낭비 탐색 줄이는 방법론
-- 큰 작업은 추측 탐색 대신 `/brainstorm` → `/write-plan` → `/execute-plan`, 재사용 가능한 패턴은 skills-search로 찾아 토큰을 아낀다.
+> 아래 4종은 **토큰을 줄이지 않는다.** 작업을 분배·탐색·계획하는 데 쓰며, 절감 푸터에는 사용 여부만 적는다.
 
-## 토큰 절약 운영 규칙 (Operating Rules)
+| 도구 | 실제 용도(무엇인가) | token-saver에서의 사용 방식 | 공식 출처 |
+|------|---------------------|------------------------------|-----------|
+| **omo** (oh-my-openagent) | 멀티에이전트 **실행 하네스** — 리서치/구현/검증을 병렬 서브에이전트로 돌리고 모델 라우팅·LSP/AST 코드 지능 제공 | 복잡한 다단계 작업의 **실행 계층**으로 사용(무거운 작업을 전문 서브에이전트에 위임) | https://github.com/code-yeongyu/oh-my-openagent |
+| **ulw** (UltraWork) | `/ulw` 한 명령으로 작업을 **전문 에이전트 계층에 자동 분배**하는 디스패처 | 독립적인 작업 묶음을 `/ulw <task>` 로 분배·실행하는 **오케스트레이션 진입점** | npm `ultrawork-sanguo` |
+| **lazycodex** | omo의 Codex 에디션 — **LSP/AST 코드 탐색**, 프로젝트 메모리, 계획, 검증된 완료 | Codex에서 코드베이스를 **정밀 탐색·진행**하는 코드 지능 계층 | https://github.com/code-yeongyu/lazycodex |
+| **Superpowers** | 개발 **방법론·스킬 프레임워크** — brainstorm→write-plan→execute-plan, TDD, 체계적 디버깅, 서브에이전트 주도 개발 | 큰 작업의 **계획·실행·검증 방법론** 계층(추측 대신 구조화된 절차) | https://github.com/obra/superpowers ([marketplace](https://github.com/obra/superpowers-marketplace)) |
 
-1. **모든 셸 출력은 RTK 경유**: 파일/검색/git/테스트/로그는 `rtk ...`로 호출(hook이 있으면 자동 재작성).
-2. **큰 컨텍스트는 Headroom 경유**: LLM에 넣기 전 압축, 필요 시 원본 복원.
-3. **무거운 다단계 작업은 ulw/omo/lazycode 서브에이전트로 분리**.
-4. **큰 작업 전 Superpowers로 계획** 후 실행(낭비 탐색 회피).
-5. **비밀값 비노출**: 키·토큰·서비스계정 JSON·GPS 원문은 출력/압축/footer 어디에도 원문 노출 금지(요약·마스킹).
-6. **추정 금지**: 절감 수치는 `rtk gain`·`headroom perf`/`headroom_stats` 실측만. 데이터 없으면 `used=no`.
+- 이들의 산출물도 결국 셸/컨텍스트를 거치므로, 그 출력은 ①의 RTK/Headroom으로 압축해 전달한다. 즉 **절감은 항상 ①이 담당**하고, ②는 "작업 수행"을 담당한다.
+- 설치/실행 불가 시 멈추지 말고 환경 기본 서브에이전트/순차 실행으로 폴백하고, 푸터에 한 줄 사유를 남긴다.
 
-## 주간 리포트 (세션 기반 · OS 스케줄러 불필요)
+---
 
-매 실행 **시작 시** 이 스킬 디렉터리의 `scripts/weekly_report.py` 를 1회 호출한다:
+## 운영 규칙 (Operating Rules)
+
+1. **토큰(절감):** 셸 대형 출력은 RTK 경유, 큰 컨텍스트는 Headroom 경유. **절감은 이 둘만**, 실측만 보고.
+2. **작업(수행):** 무거운 다단계 작업은 omo/ulw/lazycodex로 분배·탐색하고, 큰 작업은 Superpowers로 계획→실행→검증한다. (절감과 무관)
+3. **비밀값 비노출:** 키·토큰·서비스계정 JSON·GPS 원문은 출력/압축/footer 어디에도 원문 노출 금지.
+4. **추정 금지:** 절감 수치는 `rtk gain`·`headroom perf`/`headroom_stats` 실측만. 없으면 `used=no`.
+5. **혼동 금지:** omo/ulw/lazycodex/Superpowers의 효과를 "토큰 절감"으로 보고하지 않는다(사용 여부만).
+
+## 주간 리포트 (세션 기반 · RTK·Headroom만)
+
+매 실행 시작 시 `scripts/weekly_report.py` 를 1회 호출한다(절감은 RTK·Headroom만 집계):
 
 ```
-python scripts/weekly_report.py     # 보고일이면 RTK·Headroom 주간 합계 출력, 아니면 무출력
+python scripts/weekly_report.py        # 보고일이면 RTK·Headroom 주간 합계 출력, 아니면 무출력
 ```
 
-- **트리거:** 로컬 시간 기준 **매주 월요일 첫 실행 1회**(ISO 주차당 한 번). 상태는 `~/.token-saver/weekly_state.json` 에 기록되어 중복 출력하지 않는다.
-- **내용:** 지난 한 주의 **RTK** 절감(`rtk gain --weekly` 해당 주 `saved_tokens`/`savings_pct`)과 **Headroom** 절감(`headroom perf --hours 168`)을 **각각** 보고. 데이터 없으면 `used=no`(추정 금지).
-- 출력이 비어있지 않으면 응답 **맨 위**에 그 블록을 그대로 싣고, 평소처럼 맨 끝 푸터도 함께 부착한다.
-- 수동 확인/강제 출력: `python scripts/weekly_report.py --force` · 상태만 점검: `--check`.
+- **트리거:** 로컬 시간 기준 **매주 월요일 첫 실행 1회**(ISO 주차당 한 번). 상태는 `~/.token-saver/weekly_state.json`.
+- **내용:** 지난 한 주의 **RTK**(`rtk gain --weekly`)·**Headroom**(`headroom perf --hours 168`) 절감을 **각각**. 데이터 없으면 `used=no`.
+- 수동: `--force`(강제 출력) / `--check`(예정 여부).
 
 ## 최종 토큰 리포트 — 응답 맨 끝 필수 푸터 (CORE)
 
-이 스킬로 수행하는 **모든 응답(중간·최종)의 맨 끝**에 아래 블록을 붙여 **RTK와 Headroom 각각의 절약 토큰을 따로** 노출한다. 수치는 실측만 적고, 미사용/미설치면 `used=no` + 다음 적용 가능한 명령을 한 줄 덧붙인다(추정 금지). 비밀값·민감 경로는 넣지 않는다.
+모든 응답의 맨 끝에 아래 블록을 붙인다. **절감 수치는 RTK·Headroom만** 각각 보고(실측, 추정 금지). 마지막 줄은 작업 보조 도구의 **사용 여부만**(절감 아님) 표기한다.
 
 ```
 **🪙 Token Saver 리포트 (절약된 토큰)**
 - **RTK**: used=<yes|no> — saved ≈ <N> tok (<P>%) · via `rtk gain`
 - **Headroom**: used=<yes|no> — saved ≈ <N> tok (<P>%) · via `headroom perf`/`headroom_stats`
 - **절감 합계**: ≈ <RTK+Headroom> tok   (둘 다 실측일 때만)
-- **오케스트레이션**: ulw/omo=<used|n/a>, lazycode=<used|n/a>, superpowers=<used|n/a>
-```
-
-수치 취득 예:
-```
-rtk gain --format json      # → tokens_saved, savings_percent (RTK)
-headroom perf               # → tokens saved / compression (프록시 사용 시)
-# MCP 사용 시: headroom_stats 도구의 tokens_saved / savings_percent
+- **작업 도구(토큰 절감과 무관, 사용 여부만)**: ulw/omo=<used|n/a>, lazycodex=<used|n/a>, superpowers=<used|n/a>
 ```
 
 미개입(가벼운 조회) 예시:
@@ -106,28 +97,27 @@ headroom perf               # → tokens saved / compression (프록시 사용 �
 **🪙 Token Saver 리포트 (절약된 토큰)**
 - **RTK**: used=no — 다음 대형 조회부터 `rtk read`/`rtk grep`/`rtk git` 적용 가능
 - **Headroom**: used=no — 큰 컨텍스트 발생 시 `headroom proxy` 또는 `headroom mcp install`
-- **오케스트레이션**: ulw/omo=n/a, lazycode=n/a, superpowers=n/a
+- **작업 도구(토큰 절감과 무관)**: ulw/omo=n/a, lazycodex=n/a, superpowers=n/a
 ```
 
 ## Common Pitfalls
 
-1. **절감 수치를 추정/날조** — `used=no`로 적어야 한다. `rtk gain`/`headroom perf` 실측만 신뢰.
-2. **푸터 누락** — 맨 끝 "🪙 Token Saver 리포트"는 모든 응답에 필수.
-3. **RTK를 used로 오기** — 내장 Read/Grep만 썼다면 보통 `not used`. 셸에서 `rtk ...` 호출/hook 재작성된 경우만 used.
-4. **Headroom 프록시 미가동인데 수치 기대** — `headroom perf`는 `~/.headroom/logs`가 비면 데이터 없음. 활성화 후에만 수치.
-5. **비밀값을 압축/푸터에 노출** — 키·토큰·GPS는 제외.
-6. **주간 리포트 중복 출력** — `weekly_report.py` 는 상태 파일로 주 1회만 출력. 상태 파일을 지우지 말 것(중복 방지).
-7. **설치 실패에 멈춤** — omo/lazycode 미설치 시 폴백하고 사유 한 줄. (Windows: lazycodex는 WSL에서 설치; omo Ultimate는 OpenCode+bun 필요.)
+1. **작업 도구를 절감 수단으로 오인** — omo/ulw/lazycodex/Superpowers는 토큰을 줄이지 않는다. 절감은 **RTK·Headroom만** 측정·보고.
+2. **절감 수치 추정/날조** — `rtk gain`/`headroom perf` 실측만. 없으면 `used=no`.
+3. **푸터 누락** — 맨 끝 "🪙 Token Saver 리포트" 필수.
+4. **RTK를 used로 오기** — 내장 Read/Grep만 썼다면 보통 `not used`. 셸에서 `rtk ...` 호출/hook 재작성된 경우만 used.
+5. **Headroom 프록시 미가동인데 수치 기대** — `headroom perf`는 `~/.headroom/logs`가 비면 데이터 없음. 활성화 후에만 수치.
+6. **비밀값을 압축/푸터에 노출** — 제외.
 
 ## Verification Checklist
 
-- [ ] 실행 시작 시 `scripts/weekly_report.py` 호출(월요일 주간 리포트 자동 출력)
-- [ ] 셸 대형 출력에 `rtk ...` 사용(또는 hook) 여부 확인
-- [ ] 대용량 컨텍스트에 Headroom 적용 또는 발췌·요약 대체
-- [ ] 무거운 다단계 작업은 ulw/omo/lazycode로 분리 시도
-- [ ] 비밀값 비노출 준수
-- [ ] 응답 맨 끝에 RTK·Headroom **각각**의 절약 토큰 푸터 부착(실측/`used=no`)
+- [ ] 실행 시작 시 `scripts/weekly_report.py` 호출(월요일 주간 리포트)
+- [ ] 셸 대형 출력에 RTK 사용(또는 hook) — 토큰 절감
+- [ ] 대용량 컨텍스트에 Headroom 적용/대체 — 토큰 절감
+- [ ] 무거운 다단계 작업은 omo/ulw/lazycodex로 분배, 큰 작업은 Superpowers로 계획 — **작업 수행(절감 아님)**
+- [ ] 비밀값 비노출
+- [ ] 응답 맨 끝 푸터: RTK·Headroom **각각** 절감 + 작업 도구는 사용 여부만
 
 ## Cross-Agent Registration (참고)
 
-동일 스킬이 네 환경에 등록된다: Claude `~/.claude/skills/token-saver/` · Codex `~/.codex/skills/token-saver/`(+`agents/openai.yaml`) · Antigravity `~/.gemini/antigravity/skills/token-saver/`(+ `~/.gemini/commands/token_saver.toml`) · hermes-agent `~/.hermes/skills/software-development/token-saver/`. `scripts/weekly_report.py` 는 각 위치에 동봉되며, 어느 환경에서든 위 운영 규칙·주간 리포트·푸터 규칙은 동일하게 적용한다.
+동일 스킬이 네 환경에 등록된다: Claude `~/.claude/skills/token-saver/` · Codex `~/.codex/skills/token-saver/`(+`agents/openai.yaml`) · Antigravity `~/.gemini/antigravity/skills/token-saver/`(+ `~/.gemini/commands/token_saver.toml`) · hermes-agent `~/.hermes/skills/software-development/token-saver/`. `scripts/weekly_report.py` 동봉. 어느 환경에서든 위 ①/② 구분, 주간 리포트, 푸터 규칙은 동일하다.
