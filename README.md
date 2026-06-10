@@ -30,6 +30,8 @@ Claude Code · OpenAI Codex CLI · Google Antigravity · hermes-agent 어디서�
 | **② 작업 보조 (절감 아님)** | **omo**, **ulw(UltraWork)**, **lazycodex**, **Superpowers** | 멀티에이전트 분배 · 코드 탐색 · 개발 방법론 | ❌ 절감 수치 없음 — **사용 여부만** 표기 |
 
 > 즉 **token-saver = (RTK·Headroom 으로 토큰을 줄여 보고) + (나머지 넷으로 작업을 잘 수행)**. 토큰을 줄이는 것은 RTK·Headroom 뿐입니다.
+>
+> 여기에 ③ **상태 외재화 패턴(Harness-1)** 을 작업 방식으로 함께 적용합니다 — 장기 탐색·리서치 작업의 상태(후보·증거·검증 기록)를 파일로 외재화해 컨텍스트를 예산 안에서 가볍고 복구 가능하게 유지합니다([pat-jj/harness-1](https://github.com/pat-jj/harness-1) · arXiv:2606.02373, 절감 수치 보고 대상 아님).
 
 ## 🎯 핵심 기능 2가지
 
